@@ -3,7 +3,7 @@ import pandas as pd
 
 def load_returns():
     df = pd.read_csv(DATA_DIR / "returns.csv", index_col=0, parse_dates=True)
-    df = df.rename({'Close' : 'log_return'})
+    df = df.rename(columns={"Close": "log_return"})
     return df
 
 def split_returns(df):
@@ -19,6 +19,5 @@ def split_returns(df):
 if __name__ == "__main__":
     df = load_returns()
 
-train_split, calibration_split, test_split = split_returns(df)
 
 
